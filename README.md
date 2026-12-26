@@ -3,6 +3,13 @@
 </p>
 <h1 align="center">Circuit</h1>
 <p align="center"><strong>A Flutter storefront for browsing, saving and checking out.</strong></p>
+<p align="center">
+  <a href="https://github.com/Esraa3122/e_commerce_elect_Task9_Nti/actions/workflows/flutter.yml"><img alt="Flutter build and tests" src="https://github.com/Esraa3122/e_commerce_elect_Task9_Nti/actions/workflows/flutter.yml/badge.svg?branch=fix%2Fshopper-session-and-cart"></a>
+  <a href="https://github.com/Esraa3122/e_commerce_elect_Task9_Nti/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/Esraa3122/e_commerce_elect_Task9_Nti?label=release&color=9665cc"></a>
+</p>
+<p align="center">
+  <a href="https://github.com/Esraa3122/e_commerce_elect_Task9_Nti/releases/latest"><strong>Download the Android APK and web demo</strong></a> · <a href="https://github.com/Esraa3122/e_commerce_elect_Task9_Nti/releases">All releases</a>
+</p>
 <p align="center">Flutter &nbsp; · &nbsp; Dart &nbsp; · &nbsp; Cubit &nbsp; · &nbsp; Dio &nbsp; · &nbsp; REST</p>
 <p align="center"><a href="#quick-start">Quick start</a> &nbsp; · &nbsp; <a href="#architecture">Architecture</a> &nbsp; · &nbsp; <a href="#testing">Testing</a></p>
 
@@ -38,6 +45,16 @@ Circuit accepts Egyptian phone numbers in local or international format and norm
 </details>
 
 *Captured in the local Flutter web demo at 390 × 844 with a fictional account. Public catalog content can vary.*
+
+## Downloads and releases
+
+Open the [latest release](https://github.com/Esraa3122/e_commerce_elect_Task9_Nti/releases/latest) and expand **Assets**.
+
+- **Android** — Install the `.apk` to try Circuit. The demo uses a temporary development signature. A new build may require uninstalling the previous one, which removes local data. Use fictional account details with the Route training API. Payments are simulated.
+- **Web** — Extract the `-web.zip` file. Run `python start.py` with Python 3.9+ or double-click `Start-Web.bat` on Windows. The web demo uses its own local accounts.
+- **Checksums** — Download both packages and `SHA256SUMS.txt` into the same directory and run `sha256sum -c SHA256SUMS.txt`.
+
+The [Flutter workflow](.github/workflows/flutter.yml) analyzes and tests pull requests. Pushes to `fix/shopper-session-and-cart` also build both packages. To publish a new release, increase the version before `+` in `pubspec.yaml`. The workflow skips versions that already have a release.
 
 ## Quick start
 
