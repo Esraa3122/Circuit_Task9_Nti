@@ -1,78 +1,62 @@
-import 'dart:convert';
-import 'dart:typed_data';
-
-import 'package:dio/dio.dart';
-import 'package:e_commerce_elect/src/feature/auth/cubit/auth_state.dart';
-import 'package:e_commerce_elect/src/feature/auth/model/data_auth/data_auth.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:image_picker/image_picker.dart';
 
+import 'package:e_commerce_elect/src/core/network/api_error.dart';
+import 'package:e_commerce_elect/src/core/widget/validat.dart';
+import 'package:e_commerce_elect/src/feature/auth/cubit/auth_state.dart';
+import 'package:e_commerce_elect/src/feature/store/cubit/shop_cubit.dart';
+
+/// Form state lasts for one account screen. Credentials stay out of emitted states.
 class AuthCubit extends Cubit<AuthState> {
-  AuthCubit() : super(AuthInitial());
+  AuthCubit(this.shop) : super(const AuthState());
+  final ShopCubit shop;
+  ({String email, String phone})? _pending;
 
-  final DataAuth authData = DataAuth();
-  final ImagePicker picker = ImagePicker();
-  Uint8List? image;
-
-  Future<void> register({
-    required String name,
-    required String email,
-    required String phone,
-    required String nationalId,
-    required String gender,
-    required String password,
-    required String token,
-  }) =>
-      _submit(
-        () => authData.postData(
-          name: name,
-          email: email,
-          phone: phone,
-          nationalId: nationalId,
-          gender: gender,
-          password: password,
-          token: token,
-          profileImage: image == null ? null : base64Encode(image!),
-        ),
-      );
-
-  Future<void> login({required String email, required String password}) =>
-      _submit(() => authData.loginData(email: email, password: password));
-
-  Future<void> _submit(Future<Map<String, dynamic>> Function() request) async {
-    if (state is AuthLoading) return;
-    emit(AuthLoading());
-    try {
-      final data = await request();
-      if (isClosed) return;
-      final message = data['message']?.toString();
-      if (data['status'] == 'success') {
-        emit(AuthSuccess(message ?? 'Success'));
-      } else {
-        emit(AuthFailure(message ?? 'Request failed. Please try again.'));
-      }
-    } on DioException catch (error) {
-      final data = error.response?.data;
-      if (!isClosed) {
-        emit(
-          AuthFailure(
-            data is Map && data['message'] is String
-                ? data['message'] as String
-                : 'Could not connect. Please try again.',
-          ),
-        );
-      }
-    } catch (_) {
-      if (!isClosed) emit(AuthFailure('Unable to complete the request.'));
-    }
+  void toggleMode() {
+    _pending = null;
+    emit(AuthState(register: !state.register));
   }
 
-  Future<void> addImage() async {
-    final file = await picker.pickImage(source: ImageSource.gallery);
-    if (file == null || isClosed) return;
-    final bytes = await file.readAsBytes();
-    if (isClosed) return;
-    image = bytes;
-    emit(ChooseImage());
+  void clearError() => emit(AuthState(register: state.register));
+
+  void prepareVerification() => emit(const AuthState());
+
+  Future<bool> submit({
+    required String email,
+    required String password,
+    required String name,
+    required String mobile,
+    bool verifying = false,
+  }) async {
+    if (shop.working) return false;
+    final address = email.trim().toLowerCase();
+    final register = state.register;
+    final number = register ? MyValidators.mobile(mobile) : null;
+    final recovery = verifying && _pending?.email == address
+        ? _pending?.phone
+        : null;
+    _pending = null;
+    try {
+      await shop.signIn(
+        address,
+        password,
+        name: register ? name.trim() : null,
+        phone: number,
+        recoveredMobile: recovery,
+      );
+      return true;
+    } catch (error) {
+      if (isClosed) return false;
+      if (number != null && error is CheckSignIn) {
+        _pending = (email: address, phone: number);
+      }
+      emit(
+        AuthState(
+          register: register,
+          error: explain(error),
+          canVerify: _pending != null,
+        ),
+      );
+      return false;
+    }
   }
 }

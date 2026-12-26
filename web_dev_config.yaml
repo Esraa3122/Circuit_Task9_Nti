@@ -1,0 +1,8 @@
+# Used by flutter run (debug). Keep the dev server on loopback.
+server:
+  host: 127.0.0.1
+  proxy:
+    - target: "https://ecommerce.routemisr.com/"
+      regex: '^/api/(v1/(products|auth/(signin|signup)|wishlist(/[A-Fa-f0-9]{24})?)|v2/cart(/[A-Fa-f0-9]{24})?)$'
+    - target: "https://ecommerce.routemisr.com/"
+      regex: '^/Route-Academy-products/[0-9]{10,16}-cover[.]jpeg$'

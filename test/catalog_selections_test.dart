@@ -1,61 +1,50 @@
-import 'package:e_commerce_elect/src/core/shopping/catalog_selections.dart';
-import 'package:e_commerce_elect/src/core/shopping/shop_product.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:e_commerce_elect/src/core/helper/catalog_selections.dart';
+import 'package:e_commerce_elect/src/core/model/shop_product.dart';
+import 'package:e_commerce_elect/src/core/network/api_error.dart';
+import 'package:e_commerce_elect/src/core/widget/validat.dart';
+import 'package:e_commerce_elect/src/feature/cart/model/cart_model.dart';
+import 'package:e_commerce_elect/src/feature/checkout/model/demo_payment.dart';
+import 'package:e_commerce_elect/src/feature/store/cubit/shop_cubit.dart';
+
 void main() {
-  const product = ShopProduct(
-    id: '1',
-    name: 'Headphones',
-    image: '',
-    price: 12.50,
-    fromCatalog: true,
-  );
-  late Map<String, String> disk;
-  CatalogSelections openStore() =>
-      CatalogSelections((key) => disk[key], (key, value) async {
-        await Future<void>.delayed(Duration.zero);
-        disk[key] = value;
+  const p = ShopProduct(id: 'id', name: 'Test', price: 20, image: '');
+  test(
+    'guest cannot use old local state or submit an order even outside UI',
+    () async {
+      final disk = <String, String>{};
+      final storage = CatalogSelections((k) => disk[k], (k, v) async {
+        disk[k] = v;
         return true;
       });
-  setUp(() => disk = {});
-
-  test(
-    'rapid adds and repeated favorites survive restart and stay account-specific',
-    () async {
-      final store = openStore();
-      await Future.wait([
-        store.addToBag('alice', product),
-        store.addToBag('alice', product),
-        store.setFavorite('alice', product, true),
-        store.setFavorite('alice', product, true),
-      ]);
-      final restored = openStore();
-      expect(restored.bag('alice').single.totalPrice, 25);
-      expect(restored.bag('alice').single.quantity, 2);
-      expect(restored.favorites('alice').single.name, 'Headphones');
-      expect(restored.favorites('bob'), isEmpty);
-      expect(restored.bag('bob'), isEmpty);
-
-      await restored.removeOne('alice', product);
-      expect(restored.bag('alice').single.quantity, 1);
-      await restored.removeOne('alice', product);
-      expect(restored.bag('alice'), isEmpty);
-      expect(restored.favorites('alice'), hasLength(1));
-      await restored.setFavorite('alice', product, false);
-      expect(openStore().favorites('alice'), isEmpty);
+      await storage.update('guest', saved: [p], bag: [BagLine(p, 1)]);
+      final shop = ShopCubit(storage: storage);
+      expect(shop.bag, isEmpty);
+      expect(shop.favorites, isEmpty);
+      expect(shop.orders, isEmpty);
+      for (final op in ShopAction.values) {
+        await expectLater(shop.apply(p, op), throwsA(isA<ShopError>()));
+      }
+      await expectLater(
+        shop.checkout(payment: const DemoPayment.cash()),
+        throwsA(isA<ShopError>()),
+      );
+      expect(storage.orders('guest'), isEmpty);
+      expect(shop.working, isFalse);
     },
   );
-
-  test('a failed write does not block the next operation', () async {
-    var fail = true;
-    final store = CatalogSelections((key) => disk[key], (key, value) async {
-      if (fail) return false;
-      disk[key] = value;
-      return true;
-    });
-    await expectLater(store.addToBag('alice', product), throwsStateError);
-    fail = false;
-    await store.addToBag('alice', product);
-    expect(store.bag('alice').single.quantity, 1);
+  test('mobile formats are normalized and malformed numbers are rejected', () {
+    for (final n in [
+      '01000000000',
+      '٠١٠٠٠٠٠٠٠٠٠',
+      '+20 100 000 0000',
+      '00201000000000',
+      '۲۰ ۱۰۰۰۰۰۰۰۰۰',
+    ]) {
+      expect(MyValidators.mobile(n), '01000000000');
+      expect(MyValidators.phoneValidator(n), isNull);
+    }
+    expect(MyValidators.phoneValidator('1234'), isNotNull);
   });
 }

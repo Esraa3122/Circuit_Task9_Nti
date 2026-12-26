@@ -4,8 +4,6 @@
 <dict>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
-	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Choose an optional profile photo for your account.</string>
 	<key>CFBundleDisplayName</key>
 	<string>Circuit</string>
 	<key>CFBundleExecutable</key>
