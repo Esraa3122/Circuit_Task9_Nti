@@ -1,17 +1,15 @@
-import 'package:e_commerce_elect/my_app.dart';
-import 'package:e_commerce_elect/src/core/helper/cash_data.dart';
-import 'package:e_commerce_elect/src/feature/auth/model/data_auth/data_auth.dart';
+import 'package:device_preview/device_preview.dart';
 import 'package:flutter/material.dart';
 
-void main() {
+import 'package:e_commerce_elect/my_app.dart';
+import 'package:e_commerce_elect/src/core/helper/cash_data.dart';
+
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  Cash.init();
-  Cashnjf.init();
+  await Cash.init();
   runApp(
-    const MyApp(),
-    //   DevicePreview(
-    //   enabled: true,
-    //   builder: (context) => const MyApp(),
-    // )
+    previewDevices
+        ? DevicePreview(builder: (_) => const MyApp())
+        : const MyApp(),
   );
 }

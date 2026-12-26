@@ -1,0 +1,122 @@
+[
+  {
+    "_id": "6408de536406cd15828e8f10",
+    "title": "WH-CH510 Wireless On-Ear Bluetooth Headphones Black",
+    "price": 1949,
+    "quantity": 600,
+    "ratingsAverage": 3.8,
+    "description": "Bluetooth wireless technology for unrestricted movement\nUp to 35 hours of battery life for all-day power and quick charging\nEasy hands-free calling and voice assistant commands with microphone\nCompact and lightweight, swivel ear cups allow easy portability\nSimple button press connects you to your smartphone's voice assistant to get directions, play music\nHear more detail with 30mm Driver Unit",
+    "imageCover": "assets/storefront/headphones.webp",
+    "brand": {
+      "name": "SONY"
+    },
+    "category": {
+      "name": "Electronics"
+    }
+  },
+  {
+    "_id": "6408e43a6406cd15828e8f22",
+    "title": "EOS M50 Mark II Mirrorless Digital Camera With 15-45mm Lens Black",
+    "price": 19699,
+    "quantity": 600,
+    "ratingsAverage": 4.1,
+    "description": "24.1 megapixel (aps-c) cmos sensor with iso 100-25600 (h: 51200)\ndigic 8 image processor with auto lighting optimizer\nimproved dual pixel cmos af and eye detection af (still/movie servo af support)\n4k uhd 24p and hd 120p for slow motion\nvari-angle touchscreen lcd convenient for vlogging and various composition",
+    "imageCover": "assets/storefront/camera.webp",
+    "brand": {
+      "name": "Canon"
+    },
+    "category": {
+      "name": "Electronics"
+    }
+  },
+  {
+    "_id": "6408da1c6406cd15828e8f0a",
+    "title": "Victus 16-D1016Ne Laptop With 16-Inch Display Core I7-12700H Processor 16Gb Ram 1Tb Nvidia Geforce Rtx3050 Ti Graphics English/Arabic Ceramic White",
+    "price": 42960,
+    "quantity": 253,
+    "ratingsAverage": 3.9,
+    "description": "NVIDIA GeForce RTX 3060, 6 GB GDDR6\n15.6\", FHD 1920x1080, 120Hz, Non-Touch, AG, WVA, LED-Backlit, 300 nit, Narrow Border\n16 GB, 2 x 8 GB, DDR5, 4800 MHz, dual-channel\n512GB M.2 PCIe NVMe Solid State Drive, Nahimic 3D Audio\nOffice Home & Student 2021, US English orange qwerty backlit keyboard with numeric keypad and G-key",
+    "imageCover": "assets/storefront/laptop.webp",
+    "brand": {
+      "name": "Dell"
+    },
+    "category": {
+      "name": "Electronics"
+    }
+  },
+  {
+    "_id": "6408d2e16406cd15828e8ee6",
+    "title": "43 Inch LED TV Full HD with Built-In Receiver, 2 HDMI and 2 USB Inputs 43L3965EA Black",
+    "price": 8999,
+    "quantity": 250,
+    "ratingsAverage": 5,
+    "description": "Analyzing original content with an advanced algorithm Ultra Clean View gives you higher quality images\nWatch your favourite content with natural colours that deliver details as crisp as the real thing\nThis beautifully slim design melts into any existing d\u00e9cor and elevates the style without taking it over\nThe sleek One Remote Control keeps it simple\nDelivers superior picture quality with enhanced color purity\nEnjoy rich, flawless, multi-dimensional audio as the built-in speakers on your TV deliver sound from all angles\nMaintains accurate color, even from the sides, and allows everyone to enjoy the realistic picture\nWe think inside, outside and about the box. Thus, our packaging lives up to the brand image and the quality of the product",
+    "imageCover": "assets/storefront/tv.webp",
+    "brand": {
+      "name": "Toshiba"
+    },
+    "category": {
+      "name": "Electronics"
+    }
+  },
+  {
+    "_id": "6428cd70dc1175abc65ca03d",
+    "title": "React Live Sneakers Black/White-Dk Smoke Grey",
+    "price": 4639,
+    "quantity": 120,
+    "ratingsAverage": 4.1,
+    "description": "Comfortable and soft cotton blend fabric\nRibbed crew neck and short sleeves\nadidas signature branding print\nWash according to care label instructions",
+    "imageCover": "assets/storefront/6428cd70dc1175abc65ca03d.jpeg",
+    "brand": {
+      "name": "Adidas"
+    },
+    "category": {
+      "name": "Men's Fashion"
+    }
+  },
+  {
+    "_id": "6428e778dc1175abc65ca08a",
+    "title": "Woman Brown Long Sleeve Tunic LT.CAMEL",
+    "price": 499,
+    "quantity": 229,
+    "ratingsAverage": 4,
+    "description": "ShellFabric1 Cotton 65% Polyester 35%",
+    "imageCover": "assets/storefront/6428e778dc1175abc65ca08a.jpeg",
+    "brand": {
+      "name": "DeFacto"
+    },
+    "category": {
+      "name": "Women's Fashion"
+    }
+  },
+  {
+    "_id": "6408c674ab73fcc15c761392",
+    "title": "24-Inch Full HD Curved Monitor Black",
+    "price": 4499,
+    "quantity": 303,
+    "ratingsAverage": 5,
+    "description": "Offers a vivid display that contains everything you need\nStands for evolving office requirements\nWide viewing angles keep colors consistent no matter where you sit\nOptimizes eye comfort\nReduces harmful blue light emissions\nThis monitor's Eye Saver mode makes viewing more comfortable and less taxing on the eyes",
+    "imageCover": "assets/storefront/6408c674ab73fcc15c761392.jpeg",
+    "brand": {
+      "name": "Samsung"
+    },
+    "category": {
+      "name": "Electronics"
+    }
+  },
+  {
+    "_id": "6428c042dc1175abc65c9ff7",
+    "title": "Crew Neck Long Sleeve Men's Tricot Sweater with Color Block",
+    "price": 549,
+    "quantity": 500,
+    "ratingsAverage": 5,
+    "description": "Tricot fabric, Tricot fabric, Ribbed ankles and bottom\nWASH AT MAXIMUM 30 \u00b0C, DO NOT USE BLEACH, DO NOT TUMBLE DRY, IRON AT LOW TEMPERATURE, DO NOT DRY CLEAN\n",
+    "imageCover": "assets/storefront/6428c042dc1175abc65c9ff7.jpeg",
+    "brand": {
+      "name": "LC Waikiki"
+    },
+    "category": {
+      "name": "Men's Fashion"
+    }
+  }
+]

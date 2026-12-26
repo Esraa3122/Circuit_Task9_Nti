@@ -1,8 +1,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
     <application
-        android:label="e_commerce_elect"
+        android:label="Circuit"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:roundIcon="@mipmap/circuit_launcher"
+        android:icon="@mipmap/circuit_launcher">
         <activity
             android:name=".MainActivity"
             android:exported="true"

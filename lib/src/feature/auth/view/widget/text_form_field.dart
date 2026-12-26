@@ -1,49 +1,71 @@
-import 'package:e_commerce_elect/src/core/style/size_app.dart';
-import 'package:e_commerce_elect/src/core/widget/border_text_field.dart';
 import 'package:flutter/material.dart';
 
-
-class TextFormFildAuth extends StatelessWidget {
-  const TextFormFildAuth(
-      {super.key, required this.controller, required this.lable, required this.hint, required this.prefix, this.validator,
-      });
-
+class AuthInput extends StatefulWidget {
+  const AuthInput({
+    required this.fieldKey,
+    required this.controller,
+    required this.label,
+    required this.icon,
+    required this.validator,
+    required this.enabled,
+    this.hint,
+    this.keyboard,
+    this.secret = false,
+    super.key,
+  });
+  final GlobalKey<FormFieldState<String>> fieldKey;
   final TextEditingController controller;
-  final String lable;
-  final String hint;
-  final IconData prefix;
-  final String? Function(String?)? validator;
+  final String label;
+  final String? hint;
+  final IconData icon;
+  final String? Function(String?) validator;
+  final TextInputType? keyboard;
+  final bool enabled, secret;
 
   @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(10),
-      child: TextFormField(
-        autovalidateMode: AutovalidateMode.onUserInteraction,
-        validator: validator,
-        controller: controller,
-        decoration: InputDecoration(
-          fillColor: Colors.white,
-          filled: true,
-          label: Text(lable,style: const TextStyle(fontSize: SizeApp.s15),),
-          hintText: hint,
-          prefixIcon: Icon(prefix),
-          suffix: InkWell(
-              onTap: () {
-                controller.clear();
-              },
-              child: const Icon(
-                Icons.highlight_remove,
-                color: Colors.red,
-              )),
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(20),
-          ),
-          enabledBorder: borderTextField(color: Colors.white, radius: 0),
-          focusedBorder: borderTextField(color: Colors.green, radius: 15),
-          errorBorder: borderTextField(color: Colors.red, radius: 15),
-        ),
-      ),
-    );
+  State<AuthInput> createState() => _AuthInputState();
+}
+
+class _AuthInputState extends State<AuthInput> {
+  bool visible = false;
+
+  @override
+  void didUpdateWidget(AuthInput oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!widget.enabled || oldWidget.controller != widget.controller) {
+      visible = false;
+    }
   }
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: 14),
+    child: TextFormField(
+      key: widget.fieldKey,
+      controller: widget.controller,
+      enabled: widget.enabled,
+      obscureText: widget.secret && !visible,
+      enableSuggestions: !widget.secret,
+      keyboardType: widget.keyboard,
+      validator: widget.validator,
+      autocorrect: false,
+      decoration: InputDecoration(
+        labelText: widget.label,
+        hintText: widget.hint,
+        errorMaxLines: 3,
+        prefixIcon: Icon(widget.icon),
+        suffixIcon: widget.secret
+            ? IconButton(
+                tooltip: visible ? 'Hide password' : 'Show password',
+                onPressed: () => setState(() => visible = !visible),
+                icon: Icon(
+                  visible
+                      ? Icons.visibility_off_outlined
+                      : Icons.visibility_outlined,
+                ),
+              )
+            : null,
+      ),
+    ),
+  );
 }

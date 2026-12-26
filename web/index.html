@@ -18,21 +18,31 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
+  <meta name="description" content="Circuit shopping demo.">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="e_commerce_elect">
+  <meta name="apple-mobile-web-app-title" content="Circuit">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <title>e_commerce_elect</title>
+  <title>Circuit</title>
   <link rel="manifest" href="manifest.json">
 </head>
-<body>
+<body style="background-color:#181322">
+  <style>
+    #boot{position:fixed; inset:0;display:grid;place-content:center;justify-items:center;gap:18px;background:radial-gradient(ellipse at 65% 40%,#342441,#181322 70%);font:600 24px system-ui;color:#f6f0fc}
+    #boot img{border-radius:25%}
+    #boot span{width:110px;height:3px;border-radius:8px;overflow:hidden;background:#514264}
+    #boot span::after{content:"";display:block;width:44%;height:100%;background:#e6c9fa;animation:slide 1.2s ease-in-out infinite alternate}
+    @keyframes slide{to{transform:translateX(128%)}}
+    @media(prefers-reduced-motion:reduce){#boot span::after{animation:none}}
+  </style>
+  <div id="boot" role="status" aria-label="Starting Circuit"><img width="74" height="74" src="boot-original.png" alt="">Circuit<span></span></div>
+  <script>window.addEventListener('flutter-first-frame',()=>document.getElementById('boot')?.remove(),{once:true})</script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

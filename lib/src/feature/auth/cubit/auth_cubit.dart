@@ -1,69 +1,62 @@
-import 'dart:convert';
-import 'dart:io';
-import 'package:e_commerce_elect/src/feature/auth/cubit/auth_state.dart';
-import 'package:e_commerce_elect/src/feature/auth/model/data_auth/data_auth.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:image_picker/image_picker.dart';
 
+import 'package:e_commerce_elect/src/core/network/api_error.dart';
+import 'package:e_commerce_elect/src/core/widget/validat.dart';
+import 'package:e_commerce_elect/src/feature/auth/cubit/auth_state.dart';
+import 'package:e_commerce_elect/src/feature/store/cubit/shop_cubit.dart';
 
+/// Form state lasts for one account screen. Credentials stay out of emitted states.
 class AuthCubit extends Cubit<AuthState> {
-  AuthCubit() : super(AuthInitial());
+  AuthCubit(this.shop) : super(const AuthState());
+  final ShopCubit shop;
+  ({String email, String phone})? _pending;
 
- final DataAuth authData = DataAuth();
-
-  poSTDataCubit(
-      {required nameData,
-      required emailData,
-      required phoneData,
-      required nationalIdData,
-      required gender,
-      required password,
-      required token,
-      }) async {
-    emit(AuthLoading());
-    var user = await authData.postData(
-        email: emailData,
-        name: nameData,
-        phone: phoneData,
-        nationalId: nationalIdData,
-        gender: gender,
-        password: password,
-        token: token,
-        profileImage: userImage);
-    emit(AuthSuccess(userData: user));
-  }
-  getDataCubit(
-      {
-      required emailData,
-      required password,
-      }) async{
-    emit(AuthLoading());
-    var success = await authData.loginData(
-        email: emailData,
-        password: password,
-        );
-    emit(AuthSuccess(userData: success));
+  void toggleMode() {
+    _pending = null;
+    emit(AuthState(register: !state.register));
   }
 
-ImagePicker picker = ImagePicker();
-File? image;
-String? userImage;
+  void clearError() => emit(AuthState(register: state.register));
 
-Future<void> addImage() async {
-  final pickedFile = await picker.pickImage(source: ImageSource.gallery);
-  if (pickedFile != null) {
-    image = File(pickedFile.path);
-    Uint8List bytes = File(image!.path).readAsBytesSync();
-    userImage = base64Encode(bytes);
-    if (kDebugMode) {
-      print('images = $userImage');
-    }
-    emit(ChooseImage());
-  } else {
-    if (kDebugMode) {
-      print('no image selected');
+  void prepareVerification() => emit(const AuthState());
+
+  Future<bool> submit({
+    required String email,
+    required String password,
+    required String name,
+    required String mobile,
+    bool verifying = false,
+  }) async {
+    if (shop.working) return false;
+    final address = email.trim().toLowerCase();
+    final register = state.register;
+    final number = register ? MyValidators.mobile(mobile) : null;
+    final recovery = verifying && _pending?.email == address
+        ? _pending?.phone
+        : null;
+    _pending = null;
+    try {
+      await shop.signIn(
+        address,
+        password,
+        name: register ? name.trim() : null,
+        phone: number,
+        recoveredMobile: recovery,
+      );
+      return true;
+    } catch (error) {
+      if (isClosed) return false;
+      if (number != null && error is CheckSignIn) {
+        _pending = (email: address, phone: number);
+      }
+      emit(
+        AuthState(
+          register: register,
+          error: explain(error),
+          canVerify: _pending != null,
+        ),
+      );
+      return false;
     }
   }
-}
 }

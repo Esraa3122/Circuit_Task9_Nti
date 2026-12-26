@@ -1,87 +1,27 @@
 class MyValidators {
-  static String? displayNameValidator(String? displayName) {
-    if (displayName == null || displayName.isEmpty) {
-      return 'Display name cannot be empty';
-    }
-    if (displayName.length < 3 || displayName.length > 20) {
-      return 'Display name must be between 3 and 20 characters';
-    }
+  static String? displayNameValidator(String? value) =>
+      (value?.trim().length ?? 0) < 3
+      ? 'Name must have at least 3 characters'
+      : null;
+  static String? emailValidator(String? value) =>
+      RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$').hasMatch(value?.trim() ?? '')
+      ? null
+      : 'Enter a valid email address';
 
-    return null;
+  static String mobile(String input) {
+    final digits = input
+        .replaceAllMapped(
+          RegExp(r'[٠-٩۰-۹]'),
+          (m) => (m[0]!.codeUnitAt(0) & 15).toString(),
+        )
+        .replaceAll(RegExp(r'[\s()\-\u200e\u200f\u061c]'), '');
+    return digits.replaceFirst(RegExp(r'^(?:\+20|0020|20)0?(?=1\d{9}$)'), '0');
   }
 
-  static String? emailValidator(String? value) {
-    if (value!.isEmpty) {
-      return 'Please enter an email';
-    }
-    if (!RegExp(r'\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b')
-        .hasMatch(value)) {
-      return 'Please enter a valid email';
-    }
-    return null;
-  }
-
-  static String? phoneValidator(String? value) {
-    if (value!.isEmpty) {
-      return 'Please enter an phone';
-    }
-    if (!value.startsWith('010')) {
-      return 'Phone number must start with 010';
-    }
-    if (value.isEmpty) {
-      return 'Phone number is required';
-    } else if (value.length != 11) {
-      return 'Phone number must be exactly 11 digits long';
-    }
-
-
-    return null;
-  }
-
-  static String? passwordValidator(String? value) {
-    if (value!.isEmpty) {
-      return 'Please enter a password';
-    }
-    if (value.length < 8) {
-      return 'Password must be at least 8 characters long';
-    }
-    return null;
-  }
-
-  static String? nationalIdValidator(String? value) {
-    if (value!.isEmpty) {
-      return 'Please enter a  nationalId';
-    }
-    if (value.length != 14) {
-      return 'nationalId must be at least 14 characters long';
-    }
-    return null;
-  }
-
-  static String? repeatPasswordValidator({String? value, String? password}) {
-    if (value != password) {
-      return 'Passwords do not match';
-    }
-    return null;
-  }
-
-  static String? genderValidator({String? value}) {
-    if (value!.isEmpty) {
-      return 'please enter gender';
-    }
-    return null;
-  }
-
-  static String? imageValidator(String? image) {
-    if (image == null || image.isEmpty) {
-      return 'Image cannot be empty';
-    }
-    return null;
-  }
-  static String? tokenValidator(String? val) {
-    if (val == null || val.isEmpty) {
-      return 'token cannot be empty';
-    }
-    return null;
-  }
+  static String? phoneValidator(String? value) =>
+      RegExp(r'^01[0125][0-9]{8}$').hasMatch(mobile(value ?? ''))
+      ? null
+      : 'Enter an Egyptian mobile, e.g. 01000000000 or +20 1000000000';
+  static String? passwordValidator(String? value) =>
+      (value?.length ?? 0) >= 8 ? null : 'Use at least 8 characters';
 }

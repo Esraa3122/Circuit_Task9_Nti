@@ -1,54 +1,40 @@
-import 'package:e_commerce_elect/src/feature/cart/cubit/cart_cubit.dart';
-import 'package:e_commerce_elect/src/feature/cart/cubit/cart_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import 'package:e_commerce_elect/src/core/model/shop_product.dart';
+import 'package:e_commerce_elect/src/core/widget/shopping_list_body.dart';
+import 'package:e_commerce_elect/src/feature/cart/view/widget/clear_bag_button.dart';
+import 'package:e_commerce_elect/src/feature/checkout/view/screen/checkout_screen.dart';
+import 'package:e_commerce_elect/src/feature/store/cubit/shop_cubit.dart';
 
 class CartScreen extends StatelessWidget {
-  const CartScreen({super.key});
+  const CartScreen({super.key, required this.onBrowse});
+  final VoidCallback onBrowse;
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => CartCubit()..addToCartCubit(),
-      child: Scaffold(
-        appBar: AppBar(
-          title: const Text("Cards"),
-        ),
-        body: BlocBuilder<CartCubit, CartState>(
-          builder: (context, state) {
-            if (state is CartGetSuccess) {
-              return ListView.builder(
-                itemCount: state.listscaR.length,
-                itemBuilder: (context, index) {
-                  return Card(
-                    child: ListTile(
-                      leading: CircleAvatar(
-                        backgroundImage:
-                            NetworkImage(state.listscaR[index].image),
-                      ),
-                      title: Text("${state.listscaR[index].price.toString()} :: ${state.listscaR[index].quantity.toString()}"),
-                      subtitle:
-                          Text(state.listscaR[index].totalPrice.toString()),
-                      trailing: IconButton(
-                        onPressed: () {
-                          CartCubit.get(context)
-                              .removeFromCartCubit(productId: state.listscaR[index].id);
-                        },
-                        icon: const Icon(
-                          Icons.delete_forever,
-                          color: Colors.red,
-                        ),
-                      ),
-                    ),
+    final shop = context.watch<ShopCubit>();
+    return ShoppingListBody(
+      bag: true,
+      onBrowse: onBrowse,
+      items: shop.bag,
+      problem: shop.cartError,
+      reload: shop.refresh,
+      headerAction: shop.bag.isEmpty ? null : const ClearBagButton(),
+      footer: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 10),
+        child: FilledButton.icon(
+          onPressed: shop.working
+              ? null
+              : () async {
+                  final done = await Navigator.push<bool>(
+                    context,
+                    MaterialPageRoute(builder: (_) => const CheckoutScreen()),
                   );
+                  if (done == true && context.mounted) onBrowse();
                 },
-              );
-            }
-            return const Center(
-              child: CircularProgressIndicator(),
-            );
-          },
+          icon: const Icon(Icons.lock_outline),
+          label: Text('Checkout  ·  ${money(shop.total)}'),
         ),
       ),
     );

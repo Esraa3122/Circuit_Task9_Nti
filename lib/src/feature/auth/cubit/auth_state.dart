@@ -1,15 +1,6 @@
-sealed class AuthState {}
-
-final class AuthInitial extends AuthState {}
-
-final class AuthLoading extends AuthState {}
-
-final class AuthSuccess extends AuthState {
-  final dynamic userData;
-  AuthSuccess({required this.userData });
+class AuthState {
+  const AuthState({this.register = false, this.error, this.canVerify = false});
+  final bool register;
+  final String? error;
+  final bool canVerify;
 }
-
-final class ChooseImage extends AuthState {
-}
-
-final class AuthFailer extends AuthState {}

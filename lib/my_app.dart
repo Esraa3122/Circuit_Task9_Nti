@@ -1,46 +1,67 @@
-import 'package:e_commerce_elect/src/core/style/color_app.dart';
-import 'package:e_commerce_elect/src/feature/auth/cubit/auth_cubit.dart';
-import 'package:e_commerce_elect/src/feature/auth/view/screen/log_in_screen.dart';
-import 'package:e_commerce_elect/src/feature/cart/cubit/cart_cubit.dart';
-import 'package:e_commerce_elect/src/feature/fav/cubit/fav_cubit.dart';
-import 'package:e_commerce_elect/src/feature/splash/view/screen/splash_screen.dart';
+import 'package:device_preview/device_preview.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+import 'package:e_commerce_elect/src/core/style/store_theme.dart';
+import 'package:e_commerce_elect/src/feature/home/data/data_home.dart';
+import 'package:e_commerce_elect/src/feature/home/view/screen/home_screen.dart';
+import 'package:e_commerce_elect/src/feature/splash/view/screen/splash_screen.dart';
+import 'package:e_commerce_elect/src/feature/store/cubit/shop_cubit.dart';
+
+const previewDevices = kDebugMode && bool.fromEnvironment('DEVICE_PREVIEW');
+
+class MyApp extends StatefulWidget {
+  const MyApp({super.key, this.catalog});
+  final DataHome? catalog;
 
   @override
-  Widget build(BuildContext context) {
-    return ScreenUtilInit(
-        designSize: const Size(360, 690),
-        minTextAdapt: true,
-        splitScreenMode: true,
-        builder: (_, child) {
-          return MultiBlocProvider(
-            providers: [
-              BlocProvider(
-                create: (context) => AuthCubit(),
-              ),
-              BlocProvider(
-                create: (context) => CartCubit(),
-              ),
-              BlocProvider(
-                create: (context) => FavCubit(),
-              ),
-            ],
-            child: MaterialApp(
-              debugShowCheckedModeBanner: false,
-              title: 'E-Commerce',
-              theme: ThemeData(
-                colorScheme:
-                    ColorScheme.fromSeed(seedColor: ColorsApp.kSecondaryColor),
-                useMaterial3: true,
-              ),
-              home: SplashPage(),
-            ),
-          );
-        });
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  final controller = ShopCubit();
+  late final catalog = widget.catalog ?? DataHome();
+
+  @override
+  void dispose() {
+    controller.close();
+    super.dispose();
   }
+
+  @override
+  Widget build(BuildContext context) => BlocProvider<ShopCubit>.value(
+    value: controller,
+    child: MaterialApp(
+      title: 'Circuit',
+      debugShowCheckedModeBanner: false,
+      theme: storeTheme(),
+      locale: previewDevices ? DevicePreview.locale(context) : null,
+      builder: (ctx, child) {
+        final scene = ScreenUtilInit(
+          designSize: const Size(390, 844),
+          minTextAdapt: true,
+          splitScreenMode: true,
+          builder: (context, child) => Scene(
+            child: Theme(
+              data: Theme.of(context).copyWith(
+                inputDecorationTheme: Theme.of(context).inputDecorationTheme
+                    .copyWith(
+                      contentPadding: EdgeInsets.symmetric(
+                        horizontal: 16.w.clamp(12, 22).toDouble(),
+                        vertical: 16.h.clamp(14, 18).toDouble(),
+                      ),
+                    ),
+              ),
+              child: child!,
+            ),
+          ),
+          child: child,
+        );
+        return previewDevices ? DevicePreview.appBuilder(ctx, scene) : scene;
+      },
+      home: SplashScreen(home: HomeScreen(catalog: catalog)),
+    ),
+  );
 }

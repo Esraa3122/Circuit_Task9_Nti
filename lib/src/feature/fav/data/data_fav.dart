@@ -1,50 +1,64 @@
-import 'dart:developer';
 import 'package:dio/dio.dart';
-import 'package:e_commerce_elect/src/feature/fav/model/model_fav.dart';
 
-class FavData {
- final Dio dio = Dio();
-  addFav({required String productId}) async {
-    var response = await dio.post("https://elwekala.onrender.com/favorite",
-        data: {"nationalId": "01009876567876", "productId": productId});
-    var responseData = response.data;
-    log(responseData.toString());
-    return responseData;
+import 'package:e_commerce_elect/src/core/model/shop_product.dart';
+import 'package:e_commerce_elect/src/core/network/api_client.dart';
+import 'package:e_commerce_elect/src/core/network/api_error.dart';
+import 'package:e_commerce_elect/src/feature/auth/model/shopper_model.dart';
+
+class DataFav {
+  DataFav(this._client);
+  final Dio _client;
+
+  static const _wishlistUrl = '$baseUrl/v1/wishlist';
+
+  Future<List<ShopProduct>> wishlist(Shopper shopper) async {
+    final response = await _client.get<Map<String, dynamic>>(
+      _wishlistUrl,
+      options: Options(headers: {'token': shopper.token}),
+    );
+    final body = response.data;
+    if (body?['status'] != 'success' || body?['data'] is! List) {
+      throw const ShopError('Could not load your favorites.');
+    }
+    final products = <String, ShopProduct>{};
+    for (final row in body!['data'] as List) {
+      if (row == null) continue;
+      final id = row['_id'] as String;
+      products[id] = ShopProduct(
+        id: id,
+        name: row['title'],
+        image: row['imageCover'] ?? '',
+        price: row['price'],
+      );
+    }
+    return products.values.toList();
   }
 
-  getAllFav() async {
-   var response = await dio.get(
-        "https://elwekala.onrender.com/favorite",
-        data: {"nationalId": "01009876567876",});
-    try {
-      List responseData = response.data["favoriteProducts"];
-      List<ModelFav> list =
-          responseData.map((e) => ModelFav.fromJson(e)).toList();
-      // log(list[1].image.toString());
-      return list;
-    } on DioException catch (e) {
-      if (e.response != null) {
-        log(e.response!.data.toString());
-        return e.response!.data;
-      }
-    }
-  }
+  // Writes return product IDs, whereas GET returns full product records.
 
- deletFav({required String productId}) async {
-    var response = await dio.delete("https://elwekala.onrender.com/favorite",
-        data: {
-          "nationalId": "01009876567876",
-          "productId": productId,
-        });
-    try{
-      var data = response.data;
-      log(data.toString());
-      return data;
-    }on DioException catch(e){
-      if (e.response != null) {
-        log(e.response!.data.toString());
-        return e.response!.data;
-      }
+  Future<List<String>> setFavorite(
+    Shopper shopper,
+    String id, {
+    required bool save,
+  }) async {
+    final response = await _client.request<Map<String, dynamic>>(
+      save ? _wishlistUrl : '$_wishlistUrl/${Uri.encodeComponent(id)}',
+      options: Options(
+        method: save ? 'POST' : 'DELETE',
+        headers: {'token': shopper.token},
+      ),
+      data: save ? {'productId': id} : null,
+    );
+    final body = response.data;
+    if (body?['status'] != 'success' || body?['data'] is! List) {
+      throw const ShopError(
+        'Could not confirm your favorites. Refresh to check.',
+      );
     }
+    final ids = List<String>.from(body!['data']).toSet();
+    if (ids.contains(id) != save) {
+      throw const ShopError('Your favorites changed. Refresh to check.');
+    }
+    return ids.toList();
   }
 }

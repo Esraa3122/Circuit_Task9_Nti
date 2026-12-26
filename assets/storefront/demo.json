@@ -1,0 +1,137 @@
+[
+  {
+    "_id": "000000000000000000000001",
+    "title": "Smartphone",
+    "brand": {
+      "name": "BrandX"
+    },
+    "category": {
+      "name": "Electronics"
+    },
+    "description": "High-end smartphone with advanced features.",
+    "quantity": 20,
+    "ratingsAverage": 4.5,
+    "price": 18999,
+    "imageCover": "assets/storefront/smartphone.webp"
+  },
+  {
+    "_id": "000000000000000000000002",
+    "title": "Laptop",
+    "brand": {
+      "name": "BrandY"
+    },
+    "category": {
+      "name": "Electronics"
+    },
+    "description": "Powerful laptop for work and gaming.",
+    "quantity": 20,
+    "ratingsAverage": 4.7,
+    "price": 32990,
+    "imageCover": "assets/storefront/laptop.webp"
+  },
+  {
+    "_id": "000000000000000000000003",
+    "title": "Wireless Headphones",
+    "brand": {
+      "name": "SoundMasters"
+    },
+    "category": {
+      "name": "Electronics"
+    },
+    "description": "Premium wireless headphones with noise-cancellation.",
+    "quantity": 20,
+    "ratingsAverage": 4.8,
+    "price": 1949,
+    "imageCover": "assets/storefront/headphones.webp"
+  },
+  {
+    "_id": "000000000000000000000004",
+    "title": "Smartwatch",
+    "brand": {
+      "name": "TechWear"
+    },
+    "category": {
+      "name": "Wearables"
+    },
+    "description": "Feature-packed smartwatch with fitness tracking.",
+    "quantity": 20,
+    "ratingsAverage": 4.6,
+    "price": 2450,
+    "imageCover": "assets/storefront/smartwatch.webp"
+  },
+  {
+    "_id": "000000000000000000000005",
+    "title": "Professional DSLR Camera",
+    "brand": {
+      "name": "PhotoPro"
+    },
+    "category": {
+      "name": "Cameras"
+    },
+    "description": "High-quality DSLR camera for photography enthusiasts.",
+    "quantity": 20,
+    "ratingsAverage": 4.9,
+    "price": 19699,
+    "imageCover": "assets/storefront/camera.webp"
+  },
+  {
+    "_id": "000000000000000000000006",
+    "title": "Smart TV",
+    "brand": {
+      "name": "ViewTech"
+    },
+    "category": {
+      "name": "Electronics"
+    },
+    "description": "High-definition smart TV with built-in streaming apps.",
+    "quantity": 20,
+    "ratingsAverage": 4.7,
+    "price": 8999,
+    "imageCover": "assets/storefront/tv.webp"
+  },
+  {
+    "_id": "000000000000000000000007",
+    "title": "Tablet",
+    "brand": {
+      "name": "TabTech"
+    },
+    "category": {
+      "name": "Electronics"
+    },
+    "description": "Compact tablet for productivity and entertainment.",
+    "quantity": 20,
+    "ratingsAverage": 4.4,
+    "price": 8299,
+    "imageCover": "assets/storefront/tablet.webp"
+  },
+  {
+    "_id": "000000000000000000000008",
+    "title": "Gaming Console",
+    "brand": {
+      "name": "GameX"
+    },
+    "category": {
+      "name": "Gaming"
+    },
+    "description": "Next-gen gaming console for immersive gaming experiences.",
+    "quantity": 20,
+    "ratingsAverage": 4.8,
+    "price": 24999,
+    "imageCover": "assets/storefront/console.webp"
+  },
+  {
+    "_id": "000000000000000000000009",
+    "title": "Energy-Efficient Refrigerator",
+    "brand": {
+      "name": "CoolTech"
+    },
+    "category": {
+      "name": "Appliances"
+    },
+    "description": "Modern refrigerator with energy-saving features.",
+    "quantity": 20,
+    "ratingsAverage": 4.6,
+    "price": 21500,
+    "imageCover": "assets/storefront/refrigerator.webp"
+  }
+]
